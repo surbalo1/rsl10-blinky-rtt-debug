@@ -1,0 +1,28 @@
+# Carpetas generadas por compilacion
+Binaries/
+Debug/
+Release/
+Includes/
+
+# Archivos compilados
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.d
+
+# Configuracion del IDE
+.settings/
+*.launch
+*.rteconfig
+
+# Temporales
+*.tmp
+*.bak
+*~
+.DS_Store
+
+# Logs
+*.log
