@@ -1,78 +1,57 @@
-# RSL10 LED Button Control
+<div align="center">
 
-LED control using button on RSL10 EVB with real-time debugging via SEGGER RTT.
+# 💡 RSL10 LED Button Control with RTT Debug
 
-## Description
+[![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)](https://en.wikipedia.org/wiki/C_(programming_language))
+[![ARM](https://img.shields.io/badge/ARM_Cortex--M3-0091BD?style=for-the-badge&logo=arm&logoColor=white)](https://arm.com)
+[![RSL10](https://img.shields.io/badge/ON_Semi_RSL10-00A651?style=for-the-badge&logo=onsemi&logoColor=white)](https://www.onsemi.com/products/wireless-connectivity/bluetooth-low-energy/rsl10)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-Firmware project for RSL10 that controls an LED using the integrated button interrupts. Implements software debounce and uses RTT for debugging without occupying UART pins.
+**Interrupt-driven LED control with SEGGER RTT debugging. No UART pin conflicts.**
 
-**Features:**
-- LED control via interrupt (DIO6)
-- Button with integrated debounce (DIO5)
-- Real-time debugging with SEGGER RTT
-- No UART/GPIO pin conflicts
+*Button debounce • Real-time debug • Integrated LED/Button*
 
-## Hardware
+</div>
 
-- **Board:** RSL10 Evaluation Board (RSL10-002-GEVB)
-- **LED:** DIO6 (integrated green LED)
-- **Button:** SW2/DIO5 (integrated)
-- **Cable:** USB for programming
+---
 
-## Software Requirements
+## 📋 Overview
 
-- onsemi IDE
-- RSL10 SDK v3.9+
-- J-Link Software Pack
-- SEGGER RTT Viewer
+Firmware for RSL10 that controls the onboard LED via button interrupts. Uses SEGGER RTT for debugging to avoid UART/GPIO pin conflicts common on the RSL10 EVB.
 
-## Installation
+---
 
-```
-# Clone repository
+## ✨ Features
+
+| Feature | Description |
+|---------|-------------|
+| **💡 LED Control** | Interrupt-driven on DIO6 |
+| **🔘 Button Input** | SW2 on DIO5 with debounce |
+| **🔌 RTT Debug** | No UART pin conflicts |
+| **⚡ Low Overhead** | Interrupt-based, not polling |
+
+---
+
+## 🛠️ Hardware
+
+| Component | Pin | Function |
+|-----------|:---:|----------|
+| **LED** | DIO6 | Green LED (integrated) |
+| **Button** | DIO5 | SW2 (integrated) |
+| **Debug** | - | J-Link via USB |
+
+---
+
+## 🚀 Quick Start
+
+```bash
 git clone https://github.com/surbalo1/rsl10-blinky-rtt-debug.git
-
-# Import in onsemi IDE
-# File > Import > Existing Projects > Select folder
+# Import in onsemi IDE → Build → Flash
+# Open J-Link RTT Viewer (Device: RSL10, SWD, 4000 kHz)
 ```
 
-## Usage
+### RTT Output
 
-1. **Connect the board** via USB
-2. **Compile and flash** the project from the IDE
-3. **Open J-Link RTT Viewer:**
-   - Device: RSL10
-   - Interface: SWD
-   - Speed: 4000 kHz
-4. **Press SW2 button** to toggle LED on/off
-5. View debug messages in RTT Viewer
-
-## Project Structure
-
-```
-├── src/              # Source code (app.c)
-├── include/          # Headers (app.h, printf.h)
-├── RTE/              # Run-Time Environment
-├── config/           # Project configuration
-├── README.md         # This file
-├── LICENSE           # MIT License
-└── .gitignore        # Ignored files
-```
-
-## RTT Configuration
-
-The project uses `OUTPUT_RTT` for debug messages. This avoids the conflict between the button (DIO5) and UART TX which share the same pin on the EVB.
-
-To switch to UART (not recommended):
-```
-#define OUTPUT_INTERFACE OUTPUT_UART  // In app.c
-```
-
-## How It Works
-
-The LED changes state each time SW2 button is pressed. The debounce system filters button bounces using interrupts and software filtering.
-
-**Typical RTT Viewer output:**
 ```
 ===================================
   DEVICE INITIALIZED
@@ -85,18 +64,16 @@ The LED changes state each time SW2 button is pressed. The debounce system filte
 >>> BUTTON PRESSED: LED OFF <<<
 ```
 
-## Known Issues
+---
 
-- Special characters may not display correctly in RTT Viewer (encoding issue)
-- If using UART instead of RTT, there will be a conflict with SW2 button
+## 📄 License
 
-## Author
+MIT License - Based on ON Semiconductor example code.
 
-**Rafael Gonzalez**
-- GitHub: [@surbalo1](https://github.com/surbalo1)
+---
 
-Project based on ON Semiconductor example, modified to use RTT and interrupt-driven control.
-```
+<div align="center">
 
-***
+[![GitHub](https://img.shields.io/badge/Star_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/surbalo1/rsl10-blinky-rtt-debug)
 
+</div>
