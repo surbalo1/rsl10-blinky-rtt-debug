@@ -68,7 +68,7 @@ git clone https://github.com/surbalo1/rsl10-blinky-rtt-debug.git
 
 ## 📄 License
 
-MIT License - Based on ON Semiconductor example code.
+The application code (`src/`, `include/`) is MIT licensed and based on ON Semiconductor example code. Files under `RTE/` belong to ON Semiconductor and SEGGER and keep their own license terms.
 
 ---
 
